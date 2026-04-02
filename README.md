@@ -139,7 +139,6 @@ python src/gui.py
 * Integrated **MongoDB database using PyMongo** for storing inventory and transaction data
 * Developed **core logic for inventory management**, including add/remove items, batch handling, and profit calculation
 * Worked on **barcode scanning integration using OpenCV and pyzbar**
-* Performed **testing and debugging** of the complete system including database and GUI interactions
 * Contributed to **system design and flow** based on project methodology and architecture
 
 ---
@@ -150,7 +149,7 @@ This project was developed collaboratively as part of a group mini-project.
 
 * **Shreyas Indap**
 
-  * GUI development, database integration, core logic implementation, and system testing
+  * GUI development, database integration and core logic implementation.
 
 * **Mahavir Gujarani**
 
