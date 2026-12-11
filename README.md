@@ -103,11 +103,11 @@ Double-click `build.bat` (or run it in a terminal). The app appears in `dist\Sto
 ## 📸 Screenshots
 
 * 🏠 Home Screen : Main interface for managing inventory operations
-<img width="500" height="360" alt="Home" src="https://github.com/user-attachments/assets/5a96e820-4724-44ff-b401-a8f6d3677628" />
+<img width="500" height="360" alt="Home" src="Screenshots/Home.png" />
 
 
 * 📦 Inventory View : Displays current stock with item details and expiry dates
-<img width="500" height="321" alt="Live_inventory" src="https://github.com/user-attachments/assets/59c6c2f7-28be-4fff-bd96-dbb8f878d27c" />
+<img width="500" height="321" alt="Live_inventory" src="Screenshots/Live_inventory.png" />
 
 
 * 📊 Transactions : Shows history of all inventory operations
