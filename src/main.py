@@ -1,126 +1,86 @@
-from database import Database
+"""Command-line version of StoreSync (same logic as the GUI)."""
 from barcode import scan_barcode
+from inventory import Inventory, InventoryError, format_date, parse_date
 
 
-class Main:
-    @staticmethod
-    def get_int_input(prompt):
-        """Safely get integer input"""
-        while True:
-            try:
-                return int(input(prompt))
-            except ValueError:
-                print("Please enter a valid number.")
+def ask(prompt, cast=str):
+    while True:
+        try:
+            return cast(input(prompt).strip())
+        except ValueError as err:
+            print(err if "valid date" in str(err) else "Please enter a valid value.")
 
-    @staticmethod
-    def get_float_input(prompt):
-        """Safely get float input"""
-        while True:
-            try:
-                return float(input(prompt))
-            except ValueError:
-                print("Please enter a valid value.")
 
-    @staticmethod
-    def run():
-        db = Database()
+def get_barcode():
+    print("Opening camera... (press q to cancel)")
+    code = scan_barcode()
+    if code:
+        print(f"Scanned barcode: {code}")
+        return code
+    return input("No barcode scanned. Type it instead (blank to cancel): ").strip() or None
 
-        while True:
-            print("\n=== Inventory Management System ===")
-            print("1. Scan and Add Item")
-            print("2. Scan and Remove Item")
-            print("3. List Items")
-            print("4. View Transactions")
-            print("5. Exit")
 
-            choice = Main.get_int_input("Choose an option: ")
+def add_item(inv):
+    barcode = get_barcode()
+    if not barcode:
+        return
+    known = inv.find_item(barcode)
+    if known:
+        print(f"Known item: {known.item_name} (cost ₹{known.cost_price}, price ₹{known.selling_price})")
+        name, cost, sell = known.item_name, known.cost_price, known.selling_price
+    else:
+        name = ask("Item name: ")
+        cost = ask("Cost price: ", float)
+        sell = ask("Selling price: ", float)
+    qty = ask("Quantity: ", int)
+    mfg = ask("Manufacture date (DD-MM-YYYY): ", parse_date)
+    exp = ask("Expiry date (DD-MM-YYYY): ", parse_date)
+    try:
+        _, created = inv.add_stock(barcode, name, qty, cost, sell, mfg, exp)
+        print("New batch created." if created else "Added to the existing batch.")
+    except ValueError as err:
+        print(f"Error: {err}")
 
-            if choice == 1:
-                print("\nScanning barcode for new item...")
-                barcode_data = scan_barcode()
 
-                if not barcode_data:
-                    print("No barcode detected.")
-                    continue
+def sell_item(inv):
+    barcode = get_barcode()
+    if not barcode:
+        return
+    qty = ask("Quantity to sell: ", int)
+    try:
+        sale = inv.remove_stock(barcode, qty)
+        print(f"Sold {sale.quantity} x {sale.item_name} | Revenue ₹{sale.revenue:.2f} | Profit ₹{sale.profit:.2f}")
+    except (InventoryError, ValueError) as err:
+        print(f"Error: {err}")
 
-                print(f"Scanned Barcode: {barcode_data}")
-                existing_batches = list(db.collection.find({"barcode": barcode_data}))
 
-                add_to_existing_batch = False
+def list_items(inv):
+    batches = inv.list_batches()
+    if not batches:
+        print("Inventory is empty.")
+    for b in batches:
+        print(f"{b.item_name:<20} stock {b.quantity:<5} price ₹{b.price:<8.2f} "
+              f"expires {format_date(b.expiry_date)}  [{b.status}]")
 
-                if existing_batches:
-                    item_name = existing_batches[0]["item_name"]
-                    print(f"Existing batches found for '{item_name}'.")
 
-                    response = input("Add to existing batch? (yes/no): ").strip().lower()
+def view_transactions(inv):
+    for t in inv.transactions():
+        print(f"{t['timestamp']}  {t['action']:<5} {t['item_name']:<20} x{t['quantity']:<4} "
+              f"profit ₹{t['profit']:.2f}  {t['details']}")
 
-                    if response == "yes":
-                        add_to_existing_batch = True
-                        existing_batches.sort(key=lambda x: x["expiry_date"])
-                        oldest_batch = existing_batches[0]
 
-                        quantity = Main.get_int_input("Enter additional quantity: ")
-                        cost_price = oldest_batch["cost_price"]
-                        selling_price = oldest_batch["selling_price"]
-                        manufacture_date = oldest_batch["manufacture_date"]
-                        expiry_date = oldest_batch["expiry_date"]
-
-                    else:
-                        print("Creating a new batch.")
-                        quantity = Main.get_int_input("Enter quantity: ")
-                        cost_price = existing_batches[0]["cost_price"]
-                        selling_price = existing_batches[0]["selling_price"]
-                        manufacture_date = input("Enter Manufacture Date (DD-MM-YYYY): ")
-                        expiry_date = input("Enter Expiry Date (DD-MM-YYYY): ")
-
-                else:
-                    item_name = input("Enter item name: ")
-                    quantity = Main.get_int_input("Enter quantity: ")
-                    cost_price = Main.get_float_input("Enter cost price: ")
-                    selling_price = Main.get_float_input("Enter selling price: ")
-                    manufacture_date = input("Enter Manufacture Date (DD-MM-YYYY): ")
-                    expiry_date = input("Enter Expiry Date (DD-MM-YYYY): ")
-
-                db.add_item({
-                    "barcode": barcode_data,
-                    "item_name": item_name,
-                    "quantity": quantity,
-                    "cost_price": cost_price,
-                    "selling_price": selling_price,
-                    "manufacture_date": manufacture_date,
-                    "expiry_date": expiry_date
-                }, add_to_existing_batch)
-
-            elif choice == 2:
-                print("\nScanning barcode for item removal...")
-                barcode_data = scan_barcode()
-
-                if not barcode_data:
-                    print("No barcode detected.")
-                    continue
-
-                print(f"Scanned Barcode: {barcode_data}")
-                existing_batches = list(db.collection.find({"barcode": barcode_data}))
-
-                if existing_batches:
-                    quantity = Main.get_int_input("Enter quantity to remove: ")
-                    db.remove_item(barcode_data, quantity)
-                else:
-                    print("Item not found in inventory.")
-
-            elif choice == 3:
-                db.list_items()
-
-            elif choice == 4:
-                db.view_transactions()
-
-            elif choice == 5:
-                print("Exiting system...")
-                break
-
-            else:
-                print("Invalid option. Please try again.")
+def run():
+    inv = Inventory()
+    actions = {1: add_item, 2: sell_item, 3: list_items, 4: view_transactions}
+    while True:
+        print("\n=== StoreSync ===\n1. Scan and add item\n2. Scan and sell item\n"
+              "3. List inventory\n4. View transactions\n5. Exit")
+        choice = ask("Choose an option: ", int)
+        if choice == 5:
+            break
+        action = actions.get(choice)
+        action(inv) if action else print("Invalid option.")
 
 
 if __name__ == "__main__":
-    Main.run()
+    run()

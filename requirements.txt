@@ -1,5 +1,2 @@
-pymongo
 opencv-python
 pyzbar
-PyQt5
-pillow

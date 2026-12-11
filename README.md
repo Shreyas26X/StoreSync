@@ -9,69 +9,55 @@ This project was developed as part of an academic mini-project under the Departm
 
 ## 🚀 Features
 
-* 📷 **Barcode-Based Item Management**
+* 📷 **Barcode-based item handling**
+  * Scan items with a webcam (OpenCV + pyzbar), or type the barcode if no camera is available
 
-  * Scan items using webcam via OpenCV & pyzbar
-  * Automatic detection and processing of barcode data
+* 📊 **Batch-aware inventory**
+  * Stock is tracked in batches by expiry date; adding stock with the same expiry merges into the existing batch
+  * Sales always take from the batch that **expires first** (FEFO)
+  * **Expired stock is never sold**, and an oversized sale is rejected instead of half-processed
 
-* 📊 **Inventory Tracking**
+* 💰 **Profit calculation**
+  * Profit is calculated on every sale and stored with the transaction
 
-  * Add, remove, and manage stock efficiently
-  * Batch handling based on expiry dates
+* 🏷️ **Automatic expiry discount**
+  * Items within 30 days of expiry are sold at 10% off; stock expiring within 7 days triggers a warning at startup
 
-* 💰 **Profit Calculation**
+* 🗂️ **Transaction history**
+  * Every add and sale is logged with price and profit
 
-  * Automatic profit computation on item removal
+* 🖥️ **Desktop GUI (Tkinter)** plus a command-line version
+  * Inventory table with colour-coded status (OK / discounted / expiring soon / expired)
 
-* 🗂️ **Transaction Logging**
-
-  * Maintains a history of all inventory operations
-
-* 🖥️ **User-Friendly GUI**
-
-  * Built using Tkinter for easy interaction
-  * Clean and responsive interface
-
-* ⚡ **Real-Time Database Integration**
-
-  * MongoDB ensures fast and flexible data storage
+* 💾 **Zero-setup storage**
+  * Data is saved in a local SQLite file (`~/StoreSync/storesync.db`), so no database server is needed
 
 ---
 
 ## 🛠️ Tech Stack
 
-* **Programming Language:** Python
-* **Database:** MongoDB
+* **Programming Language:** Python 3
+* **Database:** SQLite (originally built on MongoDB)
 * **GUI Framework:** Tkinter
-* **Libraries Used:**
-
-  * PyMongo
-  * OpenCV
-  * Pyzbar
+* **Libraries Used:** OpenCV, pyzbar
+* **Testing / Packaging:** pytest, PyInstaller
 
 ---
 ## 📁 Project Structure
-storesync/
 
+```
+StoreSync/
 ├── src/
-
-│   ├── gui.py
-
-│   ├── main.py
-
-│   ├── database.py
-
-│   ├── barcode.py
-
-│   ├── inventory_item.py
-
-│   └── setup.py
-
-├── screenshots/
-
+│   ├── inventory.py   # core logic: batches, FEFO selling, profit, discounts (no GUI code)
+│   ├── gui.py         # Tkinter desktop app
+│   ├── main.py        # command-line version
+│   └── barcode.py     # webcam barcode scanning
+├── tests/             # pytest suite (inventory logic + barcode decoding)
+├── Screenshots/
+├── build.bat          # builds StoreSync.exe on Windows
 ├── requirements.txt
-
 └── README.md
+```
 
 ---
 ## 🧠 System Architecture
@@ -79,8 +65,8 @@ storesync/
 The system follows a modular architecture:
 
 * **GUI Layer:** Handles user interaction (Tkinter)
-* **Application Logic:** Processes inventory operations
-* **Database Layer:** Stores inventory & transaction data (MongoDB)
+* **Application Logic (`inventory.py`):** All business rules, kept separate from the GUI so they can be tested
+* **Database Layer:** Stores batches & transactions (SQLite)
 * **Barcode Module:** Handles real-time scanning using camera
 
 <img width="756" height="136" alt="storesync_architecture" src="https://github.com/user-attachments/assets/75b026b5-48c8-46cc-9b2d-154df308b1da" />
@@ -89,32 +75,28 @@ The system follows a modular architecture:
 
 ## ⚙️ Installation & Setup
 
-### 1. Clone Repository
+Requires Python 3.9+ (Windows, macOS or Linux).
 
 ```bash
-git clone https://github.com/Shreyas26X/storesync.git
-cd storesync
-```
-
-### 2. Install Dependencies
-
-```bash
+git clone https://github.com/Shreyas26X/StoreSync.git
+cd StoreSync
 pip install -r requirements.txt
+python src/gui.py          # desktop app
+python src/main.py         # or the command-line version
 ```
 
-### 3. Start MongoDB
+No database installation is needed. If you have no webcam (or a scan fails), the app asks you to type the barcode instead.
 
-Make sure MongoDB is installed and running on:
+### Run the tests
 
 ```bash
-mongodb://localhost:27017/
+pip install -r requirements-dev.txt
+python -m pytest tests
 ```
 
-### 4. Run Application
+### Build a Windows `.exe`
 
-```bash
-python src/gui.py
-```
+Double-click `build.bat` (or run it in a terminal). The app appears in `dist\StoreSync.exe`.
 
 ---
 
@@ -136,7 +118,7 @@ python src/gui.py
 ## 👨‍💻 My Contribution
 
 * Designed and implemented the **GUI using Tkinter**, including user interaction flows for inventory operations
-* Integrated **MongoDB database using PyMongo** for storing inventory and transaction data
+* Built the **database layer** (originally MongoDB with PyMongo; later migrated to SQLite so the app runs with no setup)
 * Developed **core logic for inventory management**, including add/remove items, batch handling, and profit calculation
 * Worked on **barcode scanning integration using OpenCV and pyzbar**
 * Contributed to **system design and flow** based on project methodology and architecture
@@ -167,20 +149,19 @@ This project was developed collaboratively as part of a group mini-project.
 
 ---
 
-## 📈 Results
+## 📈 Testing & Results
 
-* Achieved **>95% barcode detection accuracy** under normal conditions
-* Efficient handling of inventory records with minimal latency
-* Successful integration of GUI, database, and barcode modules
+* **26 automated tests** cover batch ordering across year boundaries, expiry rules, discounts, profit, stock limits, validation and data persistence
+* Barcode decoding verified on generated EAN-13 images (clean, rotated/scaled, and blurred/dim); real-webcam accuracy depends on lighting and camera quality and has not been formally measured
+* Integrated GUI, database and barcode modules into one working desktop application
 
 ---
 
 ## 🔐 Future Enhancements
 
 * User authentication and role-based access control  
-* Input validation and secure database handling  
-* Cloud-based database deployment  
-* Mobile application integration  
+* Write-off/report for expired stock and low-stock alerts  
+* Web version (browser camera scanning) with cloud database  
 * AI-based demand forecasting  
 ---
 
@@ -194,7 +175,7 @@ This project was developed collaboratively as part of a group mini-project.
 
 ## 📌 Conclusion
 
-StoreSync successfully demonstrates how modern tools like Python, MongoDB, and computer vision can be combined to create an efficient, low-cost inventory management solution. The system improves operational efficiency, reduces manual errors, and provides real-time insights into inventory data.
+StoreSync successfully demonstrates how modern tools like Python, SQLite, and computer vision can be combined to create an efficient, low-cost inventory management solution. The system improves operational efficiency, reduces manual errors, and provides real-time insights into inventory data.
 
 ---
 
