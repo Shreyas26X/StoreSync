@@ -4,6 +4,8 @@ StoreSync is a desktop-based Inventory Management System designed to automate an
 
 This project was developed as part of an academic mini-project under the Department of Information Technology at Atharva College of Engineering.
 
+**⬇ Download:** [StoreSync.exe (Windows)](https://github.com/Shreyas26X/StoreSync/releases/latest), no installation needed
+
 > 🚀 A barcode-enabled inventory system designed to reduce manual errors and improve real-time stock tracking.
 ---
 
@@ -69,7 +71,7 @@ The system follows a modular architecture:
 * **Database Layer:** Stores batches & transactions (SQLite)
 * **Barcode Module:** Handles real-time scanning using camera
 
-<img width="756" height="136" alt="storesync_architecture" src="Screenshots/Architecture.png" />
+<img width="625" alt="StoreSync architecture" src="Screenshots/Architecture.png" />
 
 ---
 
@@ -112,7 +114,14 @@ Double-click `build.bat` (or run it in a terminal). The app appears in `dist\Sto
 <img width="500" alt="Inventory" src="Screenshots/Live_inventory.png" />
 
 * 📊 Transactions: Every add and sale, with price and profit
-<img width="500" alt="Transactions" src="Screenshots/Transactions.png" />
+<img width="500" alt="Transactions" src="Screenshots/Transaction.png" />
+
+* ⚠️ Expiry Warning: Flags expired and soon-to-expire stock at startup
+<img width="300" alt="Expiry warning" src="Screenshots/Expiry_Warning.png" />
+
+* 💰 Sale Result: Revenue and profit shown after every sale
+<img width="250" alt="Sale complete" src="Screenshots/Profit.png" />
+
 ---
 
 ## 👨‍💻 My Contribution
