@@ -69,7 +69,7 @@ The system follows a modular architecture:
 * **Database Layer:** Stores batches & transactions (SQLite)
 * **Barcode Module:** Handles real-time scanning using camera
 
-<img width="756" height="136" alt="storesync_architecture" src="https://github.com/user-attachments/assets/75b026b5-48c8-46cc-9b2d-154df308b1da" />
+<img width="756" height="136" alt="storesync_architecture" src="Screenshots/Architecture.png" />
 
 ---
 
