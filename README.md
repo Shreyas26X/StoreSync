@@ -69,7 +69,7 @@ The system follows a modular architecture:
 * **Database Layer:** Stores batches & transactions (SQLite)
 * **Barcode Module:** Handles real-time scanning using camera
 
-<img width="756" height="136" alt="storesync_architecture" src="https://github.com/user-attachments/assets/75b026b5-48c8-46cc-9b2d-154df308b1da" />
+<img width="756" height="136" alt="storesync_architecture" src="Screenshots/Architecture.png" />
 
 ---
 
@@ -102,17 +102,17 @@ Double-click `build.bat` (or run it in a terminal). The app appears in `dist\Sto
 
 ## 📸 Screenshots
 
-* 🏠 Home Screen : Main interface for managing inventory operations
-<img width="500" height="360" alt="Home" src="https://github.com/user-attachments/assets/5a96e820-4724-44ff-b401-a8f6d3677628" />
+* 🏠 Home Screen: Live stock, value and profit totals
+<img width="400" alt="Home" src="Screenshots/Home.png" />
 
+* ➕ Add Stock: One form; merges into an existing batch when the expiry date matches
+<img width="400" alt="Add stock" src="Screenshots/Add_Item.png" />
 
-* 📦 Inventory View : Displays current stock with item details and expiry dates
-<img width="500" height="321" alt="Live_inventory" src="https://github.com/user-attachments/assets/59c6c2f7-28be-4fff-bd96-dbb8f878d27c" />
+* 📦 Inventory View: Colour-coded by expiry status, with automatic discounts
+<img width="500" alt="Inventory" src="Screenshots/Live_inventory.png" />
 
-
-* 📊 Transactions : Shows history of all inventory operations
-<img width="500" height="322" alt="Transaction_after_sell" src="https://github.com/user-attachments/assets/e3788e08-e467-416e-bb0e-bc5188bdcbfd" />
-
+* 📊 Transactions: Every add and sale, with price and profit
+<img width="500" alt="Transactions" src="Screenshots/Transactions.png" />
 ---
 
 ## 👨‍💻 My Contribution
