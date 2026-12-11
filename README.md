@@ -102,17 +102,17 @@ Double-click `build.bat` (or run it in a terminal). The app appears in `dist\Sto
 
 ## 📸 Screenshots
 
-* 🏠 Home Screen : Main interface for managing inventory operations
-<img width="500" height="360" alt="Home" src="Screenshots/Home.png" />
+* 🏠 Home Screen: Live stock, value and profit totals
+<img width="400" alt="Home" src="Screenshots/Home.png" />
 
+* ➕ Add Stock: One form; merges into an existing batch when the expiry date matches
+<img width="400" alt="Add stock" src="Screenshots/Add_Item.png" />
 
-* 📦 Inventory View : Displays current stock with item details and expiry dates
-<img width="500" height="321" alt="Live_inventory" src="Screenshots/Live_inventory.png" />
+* 📦 Inventory View: Colour-coded by expiry status, with automatic discounts
+<img width="500" alt="Inventory" src="Screenshots/Live_inventory.png" />
 
-
-* 📊 Transactions : Shows history of all inventory operations
-<img width="500" height="322" alt="Transaction_after_sell" src="https://github.com/user-attachments/assets/e3788e08-e467-416e-bb0e-bc5188bdcbfd" />
-
+* 📊 Transactions: Every add and sale, with price and profit
+<img width="500" alt="Transactions" src="Screenshots/Transactions.png" />
 ---
 
 ## 👨‍💻 My Contribution
